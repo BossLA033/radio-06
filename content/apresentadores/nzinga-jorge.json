@@ -1,6 +1,8 @@
 {
-  "nome": "Nzinga Jorge",
-  "foto": "/media/apresentador-nzinga-jorge.svg",
-  "bio": "Entrevista com jeito de conversa de varanda. Nzinga traz a cultura angolana para o centro da mesa.",
-  "programas": ["Tarde X"]
+  "nome": "Man Xando",
+  "foto": "/media/mauro-pimentel.webp",
+  "bio": "Entrevista com jeito de conversa de varanda. Man Xando a cultura angolana para o centro da mesa.",
+  "programas": [
+    "Tarde X"
+  ]
 }
