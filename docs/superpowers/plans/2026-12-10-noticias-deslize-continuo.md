@@ -39,7 +39,7 @@
 - Consumes: modo `deslize` do `<Carrossel>` (`deslize`, `velocidade`, `setas`, `id`, `rotulo`) — já existente, usado em `DestaquesSecao.astro:35`.
 - Produces: homepage com `[data-carrossel][data-deslize]` = 2 e sem `data-intervalo` nos carrosséis automáticos; atributos que os testes desta task afirmam.
 
-- [ ] **Step 1: Actualizar os 3 testes smoke (vermelho)**
+- [x] **Step 1: Actualizar os 3 testes smoke (vermelho)**
 
 Em `tests/smoke.spec.ts`, substituir o teste das linhas 120–125 por:
 
@@ -78,14 +78,14 @@ Notas:
 - O primeiro teste falha agora porque a homepage tem 1 `[data-deslize]` e 1 `[data-auto][data-intervalo]` (as Notícias).
 - O terceiro fix é obrigatório: `[data-carrossel][data-deslize]` passa a 2 e o `toHaveCount(1)` falharia após a integração; `#destaquesCar` é o `id` que a secção já passa ao componente.
 
-- [ ] **Step 2: Build e correr smoke para confirmar que falha**
+- [x] **Step 2: Build e correr smoke para confirmar que falha**
 
 ```powershell
 npm run build; npm run smoke
 ```
 Expected: **2 testes falham** — `a homepage tem 2 carrosséis em deslize, sem intervalo` (`Received: 1` para `[data-deslize]` e `Received: 1` para `[data-auto][data-intervalo]`) e `as notícias deslizam continuamente` (no modo auto o primeiro passo só ocorre aos 4000 ms; em 2 s o `scrollLeft` não muda). Os restantes 19 testes passam (o fix do `#destaquesCar` é neutro antes da troca). Nenhum outro `failed`.
 
-- [ ] **Step 3: Integrar o modo deslize nas Notícias**
+- [x] **Step 3: Integrar o modo deslize nas Notícias**
 
 Em `src/components/NoticiasSecao.astro:15`, substituir:
 
@@ -101,21 +101,21 @@ por:
 
 Mais nada muda no ficheiro (cartões, patrocinador, `id`, `rotulo` mantêm-se).
 
-- [ ] **Step 4: Build e correr smoke para confirmar que passa**
+- [x] **Step 4: Build e correr smoke para confirmar que passa**
 
 ```powershell
 npm run build; npm run smoke
 ```
 Expected: **21/21 verdes**, incluindo `a homepage tem 2 carrosséis em deslize, sem intervalo`, `as notícias deslizam continuamente` e `hover pausa e a seta seguinte dos destaques move a faixa`. Nenhum `failed`.
 
-- [ ] **Step 5: Gates de qualidade**
+- [x] **Step 5: Gates de qualidade**
 
 ```powershell
 npm run check; npm run lint; npm run test
 ```
 Expected: `check` 0 errors; `lint` exit 0; `test` 21/21 verdes (unit — intocados).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add src/components/NoticiasSecao.astro tests/smoke.spec.ts
