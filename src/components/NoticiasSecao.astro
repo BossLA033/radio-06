@@ -12,7 +12,7 @@ const patrocinador = (await patrocinadoresPublicados())[0];
 {
   noticias.length > 0 && (
     <Secao id="noticias" titulo="NOTÍCIAS" href="/noticias/" rotulo="VER MAIS">
-      <Carrossel id="noticiasCar" auto setas intervalo={4000} rotulo="Notícias">
+      <Carrossel id="noticiasCar" deslize velocidade={30} setas rotulo="Notícias">
         {noticias.map((noticia) => (
           <li class="item" style="flex:0 0 300px">
             <a href={`/noticias/${noticia.id}/`} class="block">

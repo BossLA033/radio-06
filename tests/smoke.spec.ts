@@ -117,11 +117,11 @@ test.describe('player', () => {
 });
 
 test.describe('carrosséis da homepage', () => {
-  test('a homepage tem 2 carrosséis automáticos, um em deslize', async ({ page }) => {
+  test('a homepage tem 2 carrosséis em deslize, sem intervalo', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('[data-carrossel][data-auto]')).toHaveCount(2);
-    await expect(page.locator('[data-carrossel][data-deslize]')).toHaveCount(1);
-    await expect(page.locator('[data-carrossel][data-auto][data-intervalo="4000"]')).toHaveCount(1);
+    await expect(page.locator('[data-carrossel][data-deslize]')).toHaveCount(2);
+    await expect(page.locator('[data-carrossel][data-auto][data-intervalo]')).toHaveCount(0);
   });
 
   test('os destaques avançam sozinhos', async ({ page }) => {
@@ -134,14 +134,14 @@ test.describe('carrosséis da homepage', () => {
     expect(depois).not.toBe(antes);
   });
 
-  test('as notícias avançam sozinhas', async ({ page }) => {
+  test('as notícias deslizam continuamente', async ({ page }) => {
     await page.goto('/');
     const faixa = page.locator('[aria-label="Notícias"] [data-faixa]');
     await expect(faixa).toHaveCount(1);
     const antes = await faixa.evaluate((el) => el.scrollLeft);
-    await page.waitForTimeout(5000);
+    await page.waitForTimeout(2000);
     const depois = await faixa.evaluate((el) => el.scrollLeft);
-    expect(depois).not.toBe(antes);
+    expect(depois).toBeGreaterThan(antes);
   });
 
   test('os destaques deslizam continuamente', async ({ page }) => {
@@ -156,7 +156,7 @@ test.describe('carrosséis da homepage', () => {
 
   test('hover pausa e a seta seguinte dos destaques move a faixa', async ({ page }) => {
     await page.goto('/');
-    const raiz = page.locator('[data-carrossel][data-deslize]');
+    const raiz = page.locator('#destaquesCar');
     await expect(raiz).toHaveCount(1);
     await raiz.hover();
     const faixa = raiz.locator('[data-faixa]');
