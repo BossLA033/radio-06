@@ -28,7 +28,7 @@
 - Consumes: nenhuma (ponto de partida são os ficheiros como estão no commit `886b516`).
 - Produces: rodapé sem `.sisters`; nenhum outro módulo referencia `irmandades` (verificado por grep na Step 1).
 
-- [ ] **Step 1: Confirmar que não há outras referências**
+- [x] **Step 1: Confirmar que não há outras referências**
 
 Run (na pasta `RAdio_06`):
 ```powershell
@@ -36,7 +36,7 @@ Get-ChildItem -Recurse -Include *.astro,*.css,*.ts,*.js -Path src | Select-Strin
 ```
 Expected: apenas `src/components/Footer.astro` (2 ocorrências: linha 24 e 66) e `src/styles/globals.css` (linhas 484, 492). Se aparecerem mais ficheiros, parar e rever.
 
-- [ ] **Step 2: Apagar a constante e a div no Footer.astro**
+- [x] **Step 2: Apagar a constante e a div no Footer.astro**
 
 Em `src/components/Footer.astro`, apagar a linha 24:
 ```astro
@@ -52,7 +52,7 @@ E apagar as linhas 66–68 (bloco completo):
 
 O ficheiro deve ficar com a estrutura `foot-main` → `foot-links` → `copy`, sem saltos duplos de linha residuais entre a div `foot-main` (fecha na linha ~64) e a div `foot-links`.
 
-- [ ] **Step 3: Apagar o CSS em globals.css**
+- [x] **Step 3: Apagar o CSS em globals.css**
 
 Em `src/styles/globals.css`, apagar as linhas 484–498 (os dois blocos):
 ```css
@@ -74,7 +74,7 @@ Em `src/styles/globals.css`, apagar as linhas 484–498 (os dois blocos):
 ```
 Deve restar `.foot-main a:hover { … }` seguido diretamente de `.foot-links { … }`.
 
-- [ ] **Step 4: Verificar que nada referencia o removido**
+- [x] **Step 4: Verificar que nada referencia o removido**
 
 Run:
 ```powershell
@@ -82,7 +82,7 @@ Get-ChildItem -Recurse -Include *.astro,*.css,*.ts,*.js -Path src | Select-Strin
 ```
 Expected: **sem resultados**.
 
-- [ ] **Step 5: Gates de qualidade**
+- [x] **Step 5: Gates de qualidade**
 
 Run (na pasta `RAdio_06`):
 ```powershell
@@ -90,7 +90,7 @@ npm run check; npm run lint; npm run build
 ```
 Expected: os três com exit code 0. Em caso de falha, corrigir antes de avançar.
 
-- [ ] **Step 6: Verificar no HTML gerado**
+- [x] **Step 6: Verificar no HTML gerado**
 
 Run:
 ```powershell
@@ -98,7 +98,7 @@ Select-String -Path dist\index.html -Pattern 'BOOM X|sisters'
 ```
 Expected: sem resultados. (Opcional) `npm run preview` e confirmar visualmente que o rodapé mostra foot-main → foot-links → cópia.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```powershell
 git add src/components/Footer.astro src/styles/globals.css
