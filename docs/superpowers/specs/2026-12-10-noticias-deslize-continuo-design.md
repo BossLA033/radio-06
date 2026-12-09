@@ -14,13 +14,14 @@ Em `RAdio_06`:
    - Trocar `auto setas intervalo={4000}` por `deslize velocidade={30} setas` no `<Carrossel id="noticiasCar" … rotulo="Notícias">`.
    - Nada mais muda: cartões, cartão de patrocinador, `id`, `rotulo` e setas ficam como estão.
 2. **`tests/smoke.spec.ts`**
-   - `a homepage tem 2 carrosséis automáticos, um em deslize` → afirmar **2 carrosséis em deslize** (`[data-deslize]` = 2) e **nenhum com `data-intervalo`** (`[data-intervalo]` = 0); `[data-auto]` continua 2 (o componente emite `data-auto` em ambos os modos).
+   - `a homepage tem 2 carrosséis automáticos, um em deslize` → afirmar **2 carrosséis em deslize** (`[data-deslize]` = 2) e **nenhum dos automáticos com `data-intervalo`** (`[data-auto][data-intervalo]` = 0); `[data-auto]` continua 2 (o componente emite `data-auto` em ambos os modos).
    - `as notícias avançam sozinhas` → reescrever no padrão do teste `os destaques deslizam continuamente`: verificar que o `scrollLeft` da faixa das Notícias progride continuamente ao longo do tempo.
+   - `hover pausa e a seta seguinte dos destaques move a faixa` → o seletor `[data-carrossel][data-deslize]` com `toHaveCount(1)` passa a 2; substituir por `#destaquesCar` (o `id` que a secção já passa ao `Carrossel`).
 
 ## Efeito nos atributos HTML
 
 - `[data-deslize]`: 1 → 2 (Destaques + Notícias).
-- `data-intervalo="4000"`: deixa de existir (o modo deslize não emite `data-intervalo`).
+- `data-intervalo="4000"`: deixa de existir **nas Notícias** (o modo deslize não o emite). Os 4 carrosséis estáticos (podcasts, vídeos, passou, programas) continuam a emitir `data-intervalo="4000"` por omissão do componente — pré-existente, fora de escopo.
 - `[data-auto]`: continua 2.
 
 ## Comportamento esperado (grátis com o modo `deslize`)
